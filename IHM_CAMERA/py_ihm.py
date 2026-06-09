@@ -29,111 +29,124 @@ class MainWindow(QMainWindow):
         self.setWindowTitle("Interface de Contrôle du Robot Mobile - TEMPS RÉEL avec DIAGNOSTIC")
         self.setMinimumSize(1600, 1000)
         self.setStyleSheet("""
-            QMainWindow { background-color: #1e1e2e; color: #ffffff; }
-            QFrame { background-color: #2d2d44; border-radius: 4px; padding: 6px; }
-            QLabel { font-size: 12px; font-weight: bold; margin-bottom: 2px; color: #ffffff; }
-            QLineEdit { 
-                font-size: 12px; 
-                padding: 4px; 
-                border: 1px solid #555; 
-                border-radius: 3px; 
-                background-color: #333344; 
-                color: #ffffff;
+            QMainWindow { background-color: #0f172a; }
+            QWidget { color: #e2e8f0; font-family: 'Segoe UI', 'Ubuntu', 'DejaVu Sans', sans-serif; }
+            QFrame {
+                background-color: #1e293b;
+                border: 1px solid #334155;
+                border-radius: 10px;
+                padding: 8px;
+            }
+            QLabel { font-size: 12px; font-weight: 600; margin-bottom: 2px; color: #e2e8f0; }
+            QLineEdit {
+                font-size: 12px;
+                padding: 6px;
+                border: 1px solid #334155;
+                border-radius: 6px;
+                background-color: #0f172a;
+                color: #e2e8f0;
                 min-height: 20px;
             }
-            QPushButton { 
-                font-size: 12px; 
-                padding: 6px; 
-                border: none; 
-                border-radius: 3px; 
-                background-color: #3498db; 
-                color: white;
-                min-height: 25px; 
+            QLineEdit:focus { border: 1px solid #2dd4bf; }
+            QPushButton {
+                font-size: 12px;
+                padding: 8px;
+                border: none;
+                border-radius: 6px;
+                background-color: #334155;
+                color: #e2e8f0;
+                font-weight: 600;
+                min-height: 25px;
             }
-            QPushButton:hover { background-color: #2980b9; }
-            QPushButton#btnEmergency { 
-                background-color: #e74c3c; 
-                font-weight: bold; 
-                padding: 8px; 
+            QPushButton:hover { background-color: #475569; }
+            QPushButton:pressed { background-color: #1e293b; }
+            QPushButton#btnEmergency {
+                background-color: #ef4444;
+                color: white;
+                font-weight: bold;
+                padding: 8px;
                 font-size: 14px;
                 min-height: 40px;
             }
-            QPushButton#btnEmergency:hover { background-color: #c0392b; }
-            QPushButton#btnUp { background-color: #2ecc71; min-height: 40px; min-width: 40px; font-size: 16px; }
-            QPushButton#btnDown { background-color: #e67e22; min-height: 40px; min-width: 40px; font-size: 16px; }
-            QPushButton#btnLeft { background-color: #f1c40f; min-height: 40px; min-width: 40px; font-size: 16px; }
-            QPushButton#btnRight { background-color: #3498db; min-height: 40px; min-width: 40px; font-size: 16px; }
-            QPushButton#btnStop { background-color: #95a5a6; min-height: 40px; min-width: 40px; font-size: 16px; }
-            QComboBox { 
-                font-size: 12px; 
-                padding: 4px; 
-                border: 1px solid #555; 
-                border-radius: 3px; 
-                background-color: #3498db; 
-                color: white;
+            QPushButton#btnEmergency:hover { background-color: #dc2626; }
+            QPushButton#btnUp { background-color: #10b981; color: white; min-height: 40px; min-width: 40px; font-size: 16px; }
+            QPushButton#btnDown { background-color: #f59e0b; color: white; min-height: 40px; min-width: 40px; font-size: 16px; }
+            QPushButton#btnLeft { background-color: #6366f1; color: white; min-height: 40px; min-width: 40px; font-size: 16px; }
+            QPushButton#btnRight { background-color: #06b6d4; color: white; min-height: 40px; min-width: 40px; font-size: 16px; }
+            QPushButton#btnStop { background-color: #64748b; color: white; min-height: 40px; min-width: 40px; font-size: 16px; }
+            QComboBox {
+                font-size: 12px;
+                padding: 6px;
+                border: 1px solid #334155;
+                border-radius: 6px;
+                background-color: #0f172a;
+                color: #e2e8f0;
                 min-height: 25px;
             }
             QComboBox::drop-down {
                 subcontrol-origin: padding;
                 subcontrol-position: top right;
                 width: 20px;
-                border-left: 1px solid #555;
-                background-color: #2980b9;
+                border-left: 1px solid #334155;
+                background-color: #1e293b;
             }
             QComboBox QAbstractItemView {
-                background-color: #333344;
-                color: white;
-                selection-background-color: #3498db;
-                border: none;
+                background-color: #1e293b;
+                color: #e2e8f0;
+                selection-background-color: #2dd4bf;
+                selection-color: #0f172a;
+                border: 1px solid #334155;
                 outline: none;
                 padding: 0px;
                 margin: 0px;
             }
-            QRadioButton { 
-                font-size: 12px; 
-                color: #ffffff; 
+            QRadioButton {
+                font-size: 12px;
+                color: #e2e8f0;
                 spacing: 6px;
             }
             QRadioButton::indicator {
                 width: 14px;
                 height: 14px;
-                border: 2px solid #3498db;
+                border: 2px solid #2dd4bf;
                 border-radius: 7px;
-                background-color: #1e1e2e;
+                background-color: #0f172a;
             }
             QRadioButton::indicator:checked {
-                background-color: #3498db;
-                border: 2px solid #3498db;
+                background-color: #2dd4bf;
+                border: 2px solid #2dd4bf;
                 border-radius: 7px;
                 width: 14px;
                 height: 14px;
             }
-            QSlider::groove:horizontal { 
-                border: 1px solid #555; 
-                background: #333344; 
-                height: 8px; 
-                border-radius: 4px; 
+            QSlider::groove:horizontal {
+                border: 1px solid #334155;
+                background: #0f172a;
+                height: 8px;
+                border-radius: 4px;
             }
-            QSlider::handle:horizontal { 
-                background: #3498db; 
-                border: 1px solid #777; 
-                width: 16px; 
+            QSlider::sub-page:horizontal { background: #2dd4bf; border-radius: 4px; }
+            QSlider::handle:horizontal {
+                background: #2dd4bf;
+                border: 1px solid #0f172a;
+                width: 16px;
                 height: 16px;
-                margin: -4px 0; 
-                border-radius: 8px; 
+                margin: -4px 0;
+                border-radius: 8px;
             }
-            QGraphicsView { 
-                border: 1px solid #555; 
+            QGraphicsView {
+                border: 1px solid #334155;
+                border-radius: 8px;
                 background-color: #000;
             }
             QTextEdit {
-                background-color: #1a1a2e;
-                color: #ffffff;
-                border: 1px solid #555;
-                border-radius: 3px;
+                background-color: #0b1220;
+                color: #e2e8f0;
+                border: 1px solid #334155;
+                border-radius: 8px;
                 font-family: 'Courier New', monospace;
                 font-size: 11px;
-                padding: 5px;
+                padding: 6px;
             }
         """)
 
@@ -161,7 +174,7 @@ class MainWindow(QMainWindow):
         mode_layout.setContentsMargins(15, 15, 15, 15)
         
         mode_title = QLabel("Mode de Fonctionnement")
-        mode_title.setStyleSheet("font-size: 14px; color: #3498db;")
+        mode_title.setStyleSheet("font-size: 14px; color: #2dd4bf;")
         mode_layout.addWidget(mode_title)
         
         # Options de mode avec Radio Buttons
@@ -226,7 +239,7 @@ class MainWindow(QMainWindow):
         data_layout.setContentsMargins(15, 15, 15, 15)
         
         data_title = QLabel("Données du Robot")
-        data_title.setStyleSheet("font-size: 14px; color: #3498db;")
+        data_title.setStyleSheet("font-size: 14px; color: #2dd4bf;")
         data_layout.addWidget(data_title)
         
         # Vitesse mesurée
@@ -333,7 +346,7 @@ class MainWindow(QMainWindow):
         control_layout.setContentsMargins(15, 15, 15, 15)
         
         control_title = QLabel("Contrôle Manuel")
-        control_title.setStyleSheet("font-size: 14px; color: #3498db;")
+        control_title.setStyleSheet("font-size: 14px; color: #2dd4bf;")
         control_layout.addWidget(control_title)
         
         # Contrôle de consigne de vitesse
@@ -443,7 +456,7 @@ class MainWindow(QMainWindow):
         camera_header = QHBoxLayout()
         
         camera_title = QLabel("Vision Caméra")
-        camera_title.setStyleSheet("font-size: 14px; color: #3498db;")
+        camera_title.setStyleSheet("font-size: 14px; color: #2dd4bf;")
         camera_header.addWidget(camera_title)
         
         camera_header.addStretch(1)
@@ -473,7 +486,7 @@ class MainWindow(QMainWindow):
         
         # === Section 1: Données Collectées ===
         collected_title = QLabel("📊 Données Collectées")
-        collected_title.setStyleSheet("color: #3498db; font-weight: bold; font-size: 13px; margin-top: 10px;")
+        collected_title.setStyleSheet("color: #2dd4bf; font-weight: bold; font-size: 13px; margin-top: 10px;")
         diagnostic_layout.addWidget(collected_title)
         
         # VL53L0X
@@ -768,7 +781,7 @@ class MainWindow(QMainWindow):
             self.current_status_display.setStyleSheet("background-color: #f39c12; color: white; font-weight: bold;")
         elif "Différence vitesse" in analysis_text:
             self.current_status_display.setText("⚠️ INFO: " + analysis_text[:30] + "...")
-            self.current_status_display.setStyleSheet("background-color: #3498db; color: white; font-weight: bold;")
+            self.current_status_display.setStyleSheet("background-color: #2dd4bf; color: #0f172a; font-weight: bold;")
         else:
             QTimer.singleShot(5000, self.reset_status_to_normal)
     
