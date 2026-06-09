@@ -29,124 +29,83 @@ class MainWindow(QMainWindow):
         self.setWindowTitle("Interface de Contrôle du Robot Mobile - TEMPS RÉEL avec DIAGNOSTIC")
         self.setMinimumSize(1600, 1000)
         self.setStyleSheet("""
-            QMainWindow { background-color: #0f172a; }
+            QMainWindow { background-color: #0b1220; }
             QWidget { color: #e2e8f0; font-family: 'Segoe UI', 'Ubuntu', 'DejaVu Sans', sans-serif; }
-            QFrame {
-                background-color: #1e293b;
-                border: 1px solid #334155;
-                border-radius: 10px;
-                padding: 8px;
+
+            QFrame { background-color: #141d2e; border: 1px solid #243049; border-radius: 14px; }
+            QFrame#headerBar {
+                border: none;
+                border-radius: 16px;
+                background-color: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #0ea5a4, stop:1 #6366f1);
             }
-            QLabel { font-size: 12px; font-weight: 600; margin-bottom: 2px; color: #e2e8f0; }
+
+            QLabel { font-size: 12px; font-weight: 600; color: #e2e8f0; border: none; background: transparent; }
+            QLabel#appTitle { font-size: 21px; font-weight: 800; color: #ffffff; }
+            QLabel#appSub { font-size: 11px; font-weight: 500; color: #e0f2fe; }
+            QLabel#headerChip {
+                font-size: 11px; font-weight: 700; color: #f0fdfa;
+                background-color: rgba(255, 255, 255, 0.20);
+                border-radius: 12px; padding: 6px 13px;
+            }
+            QLabel#cardTitle { font-size: 14px; font-weight: 800; color: #2dd4bf; }
+
             QLineEdit {
-                font-size: 12px;
-                padding: 6px;
-                border: 1px solid #334155;
-                border-radius: 6px;
-                background-color: #0f172a;
-                color: #e2e8f0;
-                min-height: 20px;
+                font-size: 12px; padding: 7px 9px;
+                border: 1px solid #243049; border-radius: 9px;
+                background-color: #0b1220; color: #e2e8f0; min-height: 18px;
             }
             QLineEdit:focus { border: 1px solid #2dd4bf; }
+
             QPushButton {
-                font-size: 12px;
-                padding: 8px;
-                border: none;
-                border-radius: 6px;
-                background-color: #334155;
-                color: #e2e8f0;
-                font-weight: 600;
-                min-height: 25px;
+                font-size: 12px; font-weight: 700; padding: 9px 12px;
+                border: none; border-radius: 10px;
+                background-color: #243049; color: #e2e8f0; min-height: 18px;
             }
-            QPushButton:hover { background-color: #475569; }
-            QPushButton:pressed { background-color: #1e293b; }
+            QPushButton:hover { background-color: #2f3d5c; }
+            QPushButton:pressed { background-color: #1b2436; }
+
             QPushButton#btnEmergency {
-                background-color: #ef4444;
-                color: white;
-                font-weight: bold;
-                padding: 8px;
-                font-size: 14px;
-                min-height: 40px;
+                background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #f87171, stop:1 #dc2626);
+                color: white; font-weight: 800; font-size: 15px; border-radius: 14px;
             }
-            QPushButton#btnEmergency:hover { background-color: #dc2626; }
-            QPushButton#btnUp { background-color: #10b981; color: white; min-height: 40px; min-width: 40px; font-size: 16px; }
-            QPushButton#btnDown { background-color: #f59e0b; color: white; min-height: 40px; min-width: 40px; font-size: 16px; }
-            QPushButton#btnLeft { background-color: #6366f1; color: white; min-height: 40px; min-width: 40px; font-size: 16px; }
-            QPushButton#btnRight { background-color: #06b6d4; color: white; min-height: 40px; min-width: 40px; font-size: 16px; }
-            QPushButton#btnStop { background-color: #64748b; color: white; min-height: 40px; min-width: 40px; font-size: 16px; }
+            QPushButton#btnEmergency:hover { background-color: #ef4444; }
+
+            QPushButton#btnUp, QPushButton#btnDown, QPushButton#btnLeft,
+            QPushButton#btnRight, QPushButton#btnStop {
+                font-size: 20px; border-radius: 16px; color: white;
+            }
+            QPushButton#btnUp { background-color: #10b981; }
+            QPushButton#btnDown { background-color: #f59e0b; }
+            QPushButton#btnLeft { background-color: #6366f1; }
+            QPushButton#btnRight { background-color: #06b6d4; }
+            QPushButton#btnStop { background-color: #475569; }
+            QPushButton#btnUp:hover, QPushButton#btnDown:hover, QPushButton#btnLeft:hover,
+            QPushButton#btnRight:hover, QPushButton#btnStop:hover { border: 2px solid #2dd4bf; }
+
             QComboBox {
-                font-size: 12px;
-                padding: 6px;
-                border: 1px solid #334155;
-                border-radius: 6px;
-                background-color: #0f172a;
-                color: #e2e8f0;
-                min-height: 25px;
+                font-size: 12px; padding: 7px; border: 1px solid #243049; border-radius: 9px;
+                background-color: #0b1220; color: #e2e8f0; min-height: 20px;
             }
-            QComboBox::drop-down {
-                subcontrol-origin: padding;
-                subcontrol-position: top right;
-                width: 20px;
-                border-left: 1px solid #334155;
-                background-color: #1e293b;
-            }
+            QComboBox::drop-down { width: 20px; border-left: 1px solid #243049; background-color: #141d2e; }
             QComboBox QAbstractItemView {
-                background-color: #1e293b;
-                color: #e2e8f0;
-                selection-background-color: #2dd4bf;
-                selection-color: #0f172a;
-                border: 1px solid #334155;
-                outline: none;
-                padding: 0px;
-                margin: 0px;
+                background-color: #141d2e; color: #e2e8f0;
+                selection-background-color: #2dd4bf; selection-color: #06283d;
+                border: 1px solid #243049; outline: none;
             }
-            QRadioButton {
-                font-size: 12px;
-                color: #e2e8f0;
-                spacing: 6px;
-            }
-            QRadioButton::indicator {
-                width: 14px;
-                height: 14px;
-                border: 2px solid #2dd4bf;
-                border-radius: 7px;
-                background-color: #0f172a;
-            }
-            QRadioButton::indicator:checked {
-                background-color: #2dd4bf;
-                border: 2px solid #2dd4bf;
-                border-radius: 7px;
-                width: 14px;
-                height: 14px;
-            }
-            QSlider::groove:horizontal {
-                border: 1px solid #334155;
-                background: #0f172a;
-                height: 8px;
-                border-radius: 4px;
-            }
-            QSlider::sub-page:horizontal { background: #2dd4bf; border-radius: 4px; }
-            QSlider::handle:horizontal {
-                background: #2dd4bf;
-                border: 1px solid #0f172a;
-                width: 16px;
-                height: 16px;
-                margin: -4px 0;
-                border-radius: 8px;
-            }
-            QGraphicsView {
-                border: 1px solid #334155;
-                border-radius: 8px;
-                background-color: #000;
-            }
+
+            QRadioButton { font-size: 13px; color: #e2e8f0; spacing: 8px; padding: 4px; border: none; background: transparent; }
+            QRadioButton::indicator { width: 16px; height: 16px; border: 2px solid #2dd4bf; border-radius: 9px; background-color: #0b1220; }
+            QRadioButton::indicator:checked { background-color: #2dd4bf; border: 2px solid #2dd4bf; }
+
+            QSlider::groove:horizontal { border: none; background: #0b1220; height: 8px; border-radius: 4px; }
+            QSlider::sub-page:horizontal { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #2dd4bf, stop:1 #6366f1); border-radius: 4px; }
+            QSlider::handle:horizontal { background: #f0fdfa; border: 2px solid #2dd4bf; width: 18px; height: 18px; margin: -6px 0; border-radius: 9px; }
+
+            QGraphicsView { border: 1px solid #243049; border-radius: 12px; background-color: #05080f; }
+
             QTextEdit {
-                background-color: #0b1220;
-                color: #e2e8f0;
-                border: 1px solid #334155;
-                border-radius: 8px;
-                font-family: 'Courier New', monospace;
-                font-size: 11px;
-                padding: 6px;
+                background-color: #0b1220; color: #cbd5e1; border: 1px solid #243049; border-radius: 10px;
+                font-family: 'Courier New', monospace; font-size: 11px; padding: 8px;
             }
         """)
 
@@ -155,17 +114,61 @@ class MainWindow(QMainWindow):
         self.setCentralWidget(central_widget)
         
         # Layout principal 
-        main_grid = QGridLayout(central_widget)
-        main_grid.setSpacing(8)
-        main_grid.setContentsMargins(8, 8, 8, 8)
+        # === Layout racine : bandeau d'en-tete + corps 3 colonnes ===
+        root_layout = QVBoxLayout(central_widget)
+        root_layout.setSpacing(12)
+        root_layout.setContentsMargins(14, 14, 14, 14)
+
+        # --- Bandeau d'en-tete ---
+        header_bar = QFrame()
+        header_bar.setObjectName("headerBar")
+        header_bar.setFixedHeight(74)
+        header_inner = QHBoxLayout(header_bar)
+        header_inner.setContentsMargins(22, 10, 22, 10)
+        header_titles = QVBoxLayout()
+        header_titles.setSpacing(2)
+        app_title = QLabel("Robot Mobile  \u2022  Interface de Controle")
+        app_title.setObjectName("appTitle")
+        app_sub = QLabel("ENIB \u2014 Pilotage, telemetrie et vision temps reel")
+        app_sub.setObjectName("appSub")
+        header_titles.addWidget(app_title)
+        header_titles.addWidget(app_sub)
+        header_inner.addLayout(header_titles)
+        header_inner.addStretch(1)
+        chip_modes = QLabel("Manuel \u00b7 Aleatoire \u00b7 Tracking")
+        chip_modes.setObjectName("headerChip")
+        chip_domain = QLabel("ROS_DOMAIN_ID  10")
+        chip_domain.setObjectName("headerChip")
+        header_inner.addWidget(chip_modes)
+        header_inner.addSpacing(8)
+        header_inner.addWidget(chip_domain)
+        root_layout.addWidget(header_bar)
+
+        # --- Corps : 3 colonnes ---
+        body_layout = QHBoxLayout()
+        body_layout.setSpacing(12)
+        root_layout.addLayout(body_layout, 1)
+
+        # Colonne A : barre laterale (Mode + Donnees du robot)
+        sidebar_layout = QVBoxLayout()
+        sidebar_layout.setSpacing(12)
+        colA_widget = QWidget()
+        colA_widget.setLayout(sidebar_layout)
+        colA_widget.setFixedWidth(312)
+        body_layout.addWidget(colA_widget)
+
+        # Colonne B : centre (Camera + Controle manuel)
+        center_layout = QVBoxLayout()
+        center_layout.setSpacing(12)
+        colB_widget = QWidget()
+        colB_widget.setLayout(center_layout)
+        body_layout.addWidget(colB_widget, 1)
 
         # COLONNE GAUCHE: Mode + Données + Contrôle + Caméra
-        left_column = QVBoxLayout()
-        left_column.setSpacing(8)
+        # (colonnes definies ci-dessus : sidebar_layout, center_layout)
 
         # LIGNE 1: Mode + Données + Contrôle 
-        top_row_layout = QHBoxLayout()
-        top_row_layout.setSpacing(8)
+        # (les cartes sont placees directement dans les colonnes)
 
         # --- 1. Section Mode de Fonctionnement ---
         mode_frame = QFrame()
@@ -230,7 +233,7 @@ class MainWindow(QMainWindow):
         self.tracking_config.setVisible(False)
         
         mode_layout.addStretch(1)
-        top_row_layout.addWidget(mode_frame)
+        sidebar_layout.addWidget(mode_frame)
         
         # --- 2. Section Données du Robot ---
         data_frame = QFrame()
@@ -337,11 +340,11 @@ class MainWindow(QMainWindow):
         
         data_layout.addLayout(obstacle_indicators)
         data_layout.addStretch(1)
-        top_row_layout.addWidget(data_frame)
+        sidebar_layout.addWidget(data_frame)
         
         # 3. Section Contrôle de Mouvement
         control_frame = QFrame()
-        control_frame.setMaximumWidth(350)
+        control_frame.setMinimumWidth(360)
         control_layout = QVBoxLayout(control_frame)
         control_layout.setContentsMargins(15, 15, 15, 15)
         
@@ -395,35 +398,35 @@ class MainWindow(QMainWindow):
         # Bouton avant
         self.btn_forward = QPushButton("▲")
         self.btn_forward.setObjectName("btnUp")
-        self.btn_forward.setFixedSize(40, 40)
+        self.btn_forward.setFixedSize(60, 60)
         self.btn_forward.clicked.connect(lambda: self.on_movement_command("f"))
         direction_layout.addWidget(self.btn_forward, 0, 1)
         
         # Bouton gauche
         self.btn_left = QPushButton("◄")
         self.btn_left.setObjectName("btnLeft")
-        self.btn_left.setFixedSize(40, 40)
+        self.btn_left.setFixedSize(60, 60)
         self.btn_left.clicked.connect(lambda: self.on_movement_command("l"))
         direction_layout.addWidget(self.btn_left, 1, 0)
         
         # Bouton stop
         self.btn_stop = QPushButton("■")
         self.btn_stop.setObjectName("btnStop")
-        self.btn_stop.setFixedSize(40, 40)
+        self.btn_stop.setFixedSize(60, 60)
         self.btn_stop.clicked.connect(lambda: self.on_movement_command("s"))
         direction_layout.addWidget(self.btn_stop, 1, 1)
         
         # Bouton droite
         self.btn_right = QPushButton("►")
         self.btn_right.setObjectName("btnRight")
-        self.btn_right.setFixedSize(40, 40)
+        self.btn_right.setFixedSize(60, 60)
         self.btn_right.clicked.connect(lambda: self.on_movement_command("r"))
         direction_layout.addWidget(self.btn_right, 1, 2)
         
         # Bouton arrière
         self.btn_backward = QPushButton("▼")
         self.btn_backward.setObjectName("btnDown")
-        self.btn_backward.setFixedSize(40, 40)
+        self.btn_backward.setFixedSize(60, 60)
         self.btn_backward.clicked.connect(lambda: self.on_movement_command("b"))
         direction_layout.addWidget(self.btn_backward, 2, 1)
         
@@ -444,9 +447,9 @@ class MainWindow(QMainWindow):
         control_layout.addWidget(self.emergency_button)
         
         control_layout.addStretch(1)
-        top_row_layout.addWidget(control_frame)
+        center_layout.addWidget(control_frame)
 
-        left_column.addLayout(top_row_layout)
+        # (assemblage gere par les colonnes du corps)
 
         # === PARTIE CAMÉRA ===
         camera_frame = QFrame()
@@ -473,7 +476,7 @@ class MainWindow(QMainWindow):
         
         camera_layout.addWidget(self.camera_view)
         
-        left_column.addWidget(camera_frame)
+        center_layout.insertWidget(0, camera_frame)
 
         # === COLONNE DROITE: Diagnostic ===
         diagnostic_frame = QFrame()
@@ -609,16 +612,12 @@ class MainWindow(QMainWindow):
         diagnostic_layout.addStretch(1)
 
         # === ASSEMBLAGE FINAL DU LAYOUT PRINCIPAL ===       
-        left_widget = QWidget()
-        left_widget.setLayout(left_column)
+        diagnostic_frame.setFixedWidth(372)
+        body_layout.addWidget(diagnostic_frame)
         
         # Ajouter au grid principal
-        main_grid.addWidget(left_widget, 0, 0)      # Colonne gauche
-        main_grid.addWidget(diagnostic_frame, 0, 1) # Colonne droite 
         
         # Définir les proportions des colonnes
-        main_grid.setColumnStretch(0, 2)  
-        main_grid.setColumnStretch(1, 1)  
 
         # Variables pour les éléments graphiques de la caméra
         self.no_signal_text = None
